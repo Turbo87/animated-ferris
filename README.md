@@ -44,7 +44,7 @@ uv run export_icon.py dist/tgs dist/pack-icon.png
 
 `build_tgs.py` compacts each JSON document and compresses it with gzip into a `.tgs` sticker. Run `gzip -dc dist/tgs/12-popcorn.tgs | python3 -m json.tool` to inspect one.
 
-`export.py` renders two sets of transparent GIFs. Use the larger `messages/` files for Slack attachments and the smaller `emoji/` files for Slack custom emoji.
+`export.py` renders two sets of transparent GIFs. Use the larger `messages/` files for Slack attachments and the smaller `emoji/` files for Slack custom emoji. Emoji that would exceed the Slack size limit use a lower frame rate and fewer colors.
 
 `export_videos.py` needs FFmpeg and ffprobe with the libvpx-vp9 and libx264 encoders. It writes transparent VP9 video to `webm/` and H.264 video on a warm off-white background to `mp4/`. Use `--only popcorn` to render a single sticker.
 

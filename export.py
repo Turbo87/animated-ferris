@@ -18,7 +18,12 @@ from zipfile import ZipFile
 from PIL import Image, ImageChops
 from rlottie_python import LottieAnimation
 
-PROFILES = {"emoji": (128, 15), "messages": (384, 25)}
+# Each profile lists its frame rate and palette size candidates, best first.
+PROFILES = {
+    "emoji": (128, [(15, 127), (12, 127), (10, 63)]),
+    "messages": (384, [(25, 127)]),
+}
+EMOJI_SIZE_LIMIT = 128_000
 
 
 def framing(animation, count):
@@ -50,12 +55,12 @@ def sample_loop(animation, frame_count, source_rate, box, size, fps):
     return frames, [b - a for a, b in zip(times, times[1:])]
 
 
-def index_frames(images):
+def index_frames(images, color_count):
     # A single palette for the loop keeps colors stable as the pose changes.
     atlas = Image.new("RGB", (96, 96 * len(images)))
     for i, im in enumerate(images):
         atlas.paste(im.resize((96, 96), Image.Resampling.BOX).convert("RGB"), (0, i * 96))
-    palette = atlas.quantize(colors=127, dither=Image.Dither.NONE)
+    palette = atlas.quantize(colors=color_count, dither=Image.Dither.NONE)
     swatches = bytes(palette.getpalette())
     transparent = len(swatches) // 3
     colors = swatches + bytes((255, 0, 255))
@@ -79,7 +84,7 @@ def verify(path, frames, durations, custom_emoji):
     with Image.open(path) as gif:
         if gif.info.get("loop") != 0 or gif.size != frames[0].size:
             raise ValueError(f"{path.name}: incorrect loop settings or dimensions")
-        if custom_emoji and (gif.n_frames > 50 or path.stat().st_size >= 128_000):
+        if custom_emoji and (gif.n_frames > 50 or path.stat().st_size >= EMOJI_SIZE_LIMIT):
             raise ValueError(f"{path.name}: exceeds Slack custom emoji limits")
         # A GIF writer may coalesce identical poses. Compare at presentation times.
         pos = 0
@@ -129,11 +134,14 @@ def main():
         count = round(doc["op"] - doc["ip"])
         with LottieAnimation.from_data(data=source) as animation:
             box = framing(animation, count)
-            for profile, (size, fps) in PROFILES.items():
-                images, delays = sample_loop(animation, count, doc["fr"], box, size, fps)
-                frames, colors, index = index_frames(images)
+            for profile, (size, qualities) in PROFILES.items():
                 out = args.output / profile / f"ferris-{slug}.gif"
-                write_loop(out, frames, colors, index, delays)
+                for fps, color_count in qualities:
+                    images, delays = sample_loop(animation, count, doc["fr"], box, size, fps)
+                    frames, colors, index = index_frames(images, color_count)
+                    write_loop(out, frames, colors, index, delays)
+                    if profile != "emoji" or out.stat().st_size < EMOJI_SIZE_LIMIT:
+                        break
                 verify(out, frames, delays, profile == "emoji")
                 print(out, out.stat().st_size, flush=True)
 
