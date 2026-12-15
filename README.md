@@ -54,7 +54,7 @@ uv run build_site.py dist dist/site
 
 `export_icon.py` renders a static waving Ferris as a 100 × 100 PNG for the pack icon.
 
-`build_site.py` assembles the landing page from the other exports, `stickers.json` and the page sources in `site/`. Preview it with `python3 -m http.server --directory dist/site`.
+`build_site.py` assembles the landing page from the other exports, `stickers.json` and the page sources in `site/`. Preview it with `python3 -m http.server --directory dist/site`. Every push to `main` deploys the page to GitHub Pages.
 
 ## Add a sticker
 
