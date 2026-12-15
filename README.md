@@ -43,6 +43,7 @@ uv run build_tgs.py
 uv run export.py dist/tgs dist/gifs
 uv run export_videos.py dist/tgs dist/videos
 uv run export_icon.py dist/tgs dist/pack-icon.png
+uv run build_site.py dist dist/site
 ```
 
 `build_tgs.py` compacts each JSON document and compresses it with gzip into a `.tgs` sticker. Run `gzip -dc dist/tgs/12-popcorn.tgs | python3 -m json.tool` to inspect one.
@@ -52,6 +53,14 @@ uv run export_icon.py dist/tgs dist/pack-icon.png
 `export_videos.py` needs FFmpeg and ffprobe with the libvpx-vp9 and libx264 encoders. It writes transparent VP9 video to `webm/` and H.264 video on a warm off-white background to `mp4/`. Use `--only popcorn` to render a single sticker.
 
 `export_icon.py` renders a static waving Ferris as a 100 × 100 PNG for the pack icon.
+
+`build_site.py` assembles the landing page from the other exports, `stickers.json` and the page sources in `site/`. Preview it with `python3 -m http.server --directory dist/site`.
+
+## Add a sticker
+
+1. Add the animation to `animations/`. Its filename consists of the next number and a short name, such as `24-wink.json`.
+2. Add the short name and the display name to `stickers.json`, such as `"wink": {"name": "Wink"}`. The landing page uses the middle frame as the thumbnail. Set `still` to a value from 0 up to 1 to choose another point in the loop.
+3. Add the sticker to the table at the top of this README.
 
 ## License
 
