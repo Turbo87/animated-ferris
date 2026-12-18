@@ -51,7 +51,7 @@ uv run build_site.py dist dist/site
 
 `export.py` renders two sets of transparent GIFs. Use the larger `messages/` files for Slack attachments and the smaller `emoji/` files for Slack custom emoji. Emoji that would exceed the Slack size limit use a lower frame rate and fewer colors.
 
-`export_videos.py` needs FFmpeg and ffprobe with the libvpx-vp9 and libx264 encoders. It writes transparent VP9 video to `webm/` and H.264 video on a warm off-white background to `mp4/`. Use `--only popcorn` to render a single sticker.
+`export_videos.py` needs FFmpeg and ffprobe with the libvpx-vp9 and libx264 encoders. It writes transparent VP9 video to `webm/` and H.264 video on a warm off-white background to `mp4/`. Use `--only popcorn` to render a single sticker and `--format mp4` to export a single format.
 
 `export_icon.py` renders a static waving Ferris as a 100 × 100 PNG for the pack icon.
 
