@@ -4,30 +4,30 @@ Animated Ferris is a pack of 24 wordless animated Telegram stickers featuring Fe
 
 | | Sticker | Emoji |
 |---|---|---|
-| 01 | Hello | 👋 |
-| 02 | Love | ❤️ |
-| 03 | Hooray | 🎉 |
+| 01 | Hello | 👋 🙋 🦀 |
+| 02 | Love | ❤️ 🥰 💖 🤗 |
+| 03 | Hooray | 🎉 🎊 🙌 |
 | 04 | Side-eye | 👀 |
-| 05 | Phew | 😅 |
-| 06 | Sleepy | 😴 |
-| 07 | Ship it | 📦 |
-| 08 | Joy | 😂 |
-| 09 | Investigating | 🔎 |
-| 10 | Freezing | 🥶 |
-| 11 | Gotta go | 🏃 |
-| 12 | Popcorn | 🍿 |
-| 13 | Thank you | 🙏 |
-| 14 | Heart eyes | 😍 |
-| 15 | Dizzy | 😵‍💫 |
-| 16 | Cool | 😎 |
-| 17 | Ugly cry | 😭 |
+| 05 | Phew | 😅 😮‍💨 |
+| 06 | Sleepy | 😴 💤 🥱 😪 |
+| 07 | Ship it | 📦 🚢 🚚 ✅ |
+| 08 | Joy | 😂 🤣 😆 |
+| 09 | Investigating | 🔎 🔍 🕵️ 🧐 |
+| 10 | Freezing | 🥶 ❄️ 🧊 |
+| 11 | Gotta go | 🏃 💨 |
+| 12 | Popcorn | 🍿 🎬 |
+| 13 | Thank you | 🙏 🙇 |
+| 14 | Heart eyes | 😍 😻 💕 |
+| 15 | Dizzy | 😵‍💫 😵 🥴 |
+| 16 | Cool | 😎 🕶️ |
+| 17 | Ugly cry | 😭 😢 😿 |
 | 18 | Mind blown | 🤯 |
 | 19 | Party horn | 🥳 |
-| 20 | Shrug | 🤷 |
-| 21 | Moon | 🌕 |
+| 20 | Shrug | 🤷 🤷‍♀️ 🤷‍♂️ |
+| 21 | Moon | 🌕 🌙 🌝 |
 | 22 | Rocket | 🚀 |
-| 23 | Astronaut | 🧑‍🚀 |
-| 24 | Heads up | 👷 |
+| 23 | Astronaut | 🧑‍🚀 👩‍🚀 👨‍🚀 🤩 |
+| 24 | Heads up | 👷 ⚠️ 🚧 🦺 |
 
 ## Sources
 
@@ -60,7 +60,7 @@ uv run build_site.py dist dist/site
 ## Add a sticker
 
 1. Add the animation to `animations/`. Its filename consists of the next number and a short name, such as `24-wink.json`.
-2. Add the short name, the display name and the emoji to `stickers.json`, such as `"wink": {"name": "Wink", "emoji": "😉"}`. The landing page uses the middle frame as the thumbnail. Set `still` to a value from 0 up to 1 to choose another point in the loop.
+2. Add the short name, the display name and the emoji to `stickers.json`, such as `"wink": {"name": "Wink", "emoji": ["😉", "😜"]}`. List the best match first and do not use an emoji for more than one sticker. The landing page uses the middle frame as the thumbnail. Set `still` to a value from 0 up to 1 to choose another point in the loop.
 3. Add the sticker to the table at the top of this README.
 
 ## Update the Telegram pack
