@@ -1,6 +1,8 @@
 """Render the Ferris animations to transparent VP9 WebM and opaque H.264 MP4."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 import gzip
 import json
 from pathlib import Path
@@ -54,7 +56,7 @@ def ffmpeg_args(ffmpeg, fps, webm, mp4):
     ]
 
 
-def render(ffmpeg, raw, output, slug):
+def render(ffmpeg, output, slug, raw):
     data = gzip.decompress(raw).decode("utf-8")
     doc = json.loads(data)
     count = int(doc["op"] - doc["ip"])
@@ -81,6 +83,7 @@ def render(ffmpeg, raw, output, slug):
                 raise ValueError(f"{asset.name}: expected {count} video frames, received {packets}")
         for asset in (webm, mp4):
             asset.replace(output / asset.suffix[1:] / asset.name)
+    return slug
 
 
 def main():
@@ -101,9 +104,10 @@ def main():
         parser.error("Unknown sticker: " + ", ".join(sorted(selected - sources.keys())))
     for profile in ("webm", "mp4"):
         (args.output / profile).mkdir(parents=True, exist_ok=True)
-    for slug, raw in sources.items():
-        if not selected or slug in selected:
-            render(args.ffmpeg, raw, args.output, slug)
+    if selected:
+        sources = {slug: raw for slug, raw in sources.items() if slug in selected}
+    with ProcessPoolExecutor() as pool:
+        for slug in pool.map(partial(render, args.ffmpeg, args.output), sources.keys(), sources.values()):
             print(slug, flush=True)
 
 
