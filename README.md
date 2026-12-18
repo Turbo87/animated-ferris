@@ -60,7 +60,7 @@ uv run build_site.py dist dist/site
 ## Add a sticker
 
 1. Add the animation to `animations/`. Its filename consists of the next number and a short name, such as `24-wink.json`.
-2. Add the short name and the display name to `stickers.json`, such as `"wink": {"name": "Wink"}`. The landing page uses the middle frame as the thumbnail. Set `still` to a value from 0 up to 1 to choose another point in the loop.
+2. Add the short name, the display name and the emoji to `stickers.json`, such as `"wink": {"name": "Wink", "emoji": "😉"}`. The landing page uses the middle frame as the thumbnail. Set `still` to a value from 0 up to 1 to choose another point in the loop.
 3. Add the sticker to the table at the top of this README.
 
 ## License
