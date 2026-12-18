@@ -1,16 +1,17 @@
-name: Deploy landing page
+name: Build and deploy
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -21,7 +22,10 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install --yes ffmpeg
       - run: uv run build_tgs.py
       - run: uv run export.py dist/tgs dist/gifs
-      - run: uv run export_videos.py dist/tgs dist/videos
+      - run: uv run export_videos.py dist/tgs dist/videos --format mp4
+      # The site does not use WebM, so one sticker is enough to check the export.
+      - run: uv run export_videos.py dist/tgs dist/videos --format webm --only hello
+      - run: uv run export_icon.py dist/tgs dist/pack-icon.png
       - run: uv run build_site.py dist dist/site
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -29,6 +33,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
