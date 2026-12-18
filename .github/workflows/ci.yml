@@ -22,7 +22,9 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install --yes ffmpeg
       - run: uv run build_tgs.py
       - run: uv run export.py dist/tgs dist/gifs
-      - run: uv run export_videos.py dist/tgs dist/videos
+      - run: uv run export_videos.py dist/tgs dist/videos --format mp4
+      # The site does not use WebM, so one sticker is enough to check the export.
+      - run: uv run export_videos.py dist/tgs dist/videos --format webm --only hello
       - run: uv run export_icon.py dist/tgs dist/pack-icon.png
       - run: uv run build_site.py dist dist/site
       - uses: actions/upload-pages-artifact@v5
