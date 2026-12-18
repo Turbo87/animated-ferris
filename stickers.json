@@ -21,5 +21,6 @@
   "shrug": {"name": "Shrug"},
   "moon": {"name": "Moon"},
   "rocket": {"name": "Rocket"},
-  "astronaut": {"name": "Astronaut"}
+  "astronaut": {"name": "Astronaut"},
+  "heads-up": {"name": "Heads up", "still": 0.25}
 }

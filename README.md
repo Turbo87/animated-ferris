@@ -1,6 +1,6 @@
 # Animated Ferris
 
-Animated Ferris is a pack of 23 wordless animated Telegram stickers featuring Ferris the crab. This repository contains the vector sources and the scripts that build the Telegram stickers, Slack GIFs, videos and the pack icon. [Browse and download the stickers](https://turbo87.github.io/animated-ferris/) or [add them to Telegram](https://t.me/addstickers/ferris_rs).
+Animated Ferris is a pack of 24 wordless animated Telegram stickers featuring Ferris the crab. This repository contains the vector sources and the scripts that build the Telegram stickers, Slack GIFs, videos and the pack icon. [Browse and download the stickers](https://turbo87.github.io/animated-ferris/) or [add them to Telegram](https://t.me/addstickers/ferris_rs).
 
 | | Sticker | Emoji |
 |---|---|---|
@@ -27,6 +27,7 @@ Animated Ferris is a pack of 23 wordless animated Telegram stickers featuring Fe
 | 21 | Moon | 🌕 |
 | 22 | Rocket | 🚀 |
 | 23 | Astronaut | 🧑‍🚀 |
+| 24 | Heads up | 👷 |
 
 ## Sources
 
