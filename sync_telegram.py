@@ -150,7 +150,7 @@ def load_local():
         emoji = details.get(slug, {}).get("emoji")
         if not emoji:
             raise ValueError(f"Add the emoji of {slug} to stickers.json")
-        stickers[slug] = Sticker(build(source), (emoji,))
+        stickers[slug] = Sticker(build(source), tuple(emoji))
     return stickers
 
 
