@@ -63,6 +63,20 @@ uv run build_site.py dist dist/site
 2. Add the short name, the display name and the emoji to `stickers.json`, such as `"wink": {"name": "Wink", "emoji": "😉"}`. The landing page uses the middle frame as the thumbnail. Set `still` to a value from 0 up to 1 to choose another point in the loop.
 3. Add the sticker to the table at the top of this README.
 
+## Update the Telegram pack
+
+`sync_telegram.py` builds the stickers from `animations/` and lists the differences from the published pack. Add `--apply` to publish them. The pack uses the same order as the numbers in `animations/`.
+
+```sh
+uv run sync_telegram.py
+uv run sync_telegram.py --apply
+```
+
+The script reads these environment variables:
+
+- `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` are the values from [my.telegram.org](https://my.telegram.org/apps).
+- `TELEGRAM_SESSION` is the login of the account that owns the pack. Set the other two variables and run `uv run sync_telegram.py --login` to log in and print it. Keep it secret, because it grants full access to the account.
+
 ## License
 
 Like the original Ferris artwork, this project is dedicated to the public domain under [CC0 1.0](LICENSE).
